@@ -1,0 +1,18 @@
+{
+  "name": "Analice Fit | Curves, Glúteos & Nutri",
+  "short_name": "Analice Fit",
+  "description": "Treino especializado de Glúteos & Inferiores, Simulador Ampulheta, Stomach Vacuum e Dieta Anti-Inchaço.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#130912",
+  "theme_color": "#f43f5e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
