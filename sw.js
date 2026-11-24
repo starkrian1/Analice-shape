@@ -1,4 +1,4 @@
-const CACHE_NAME = 'analice-fit-v2';
+const CACHE_NAME = 'analice-fit-v3';
 const ASSETS = [
   './',
   './index.html',

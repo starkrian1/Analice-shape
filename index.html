@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#130912">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Analice Fit V5 | Curves & Nutri</title>
+  <title>Analice Fit V5.1 | Posterior & Curves</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
@@ -378,8 +378,8 @@
       <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
       <div class="brand-logo">A</div>
       <div>
-        <div class="brand-title">ANALICE FIT V5</div>
-        <div class="brand-sub">Player • Bolinhas • Auto-Next</div>
+        <div class="brand-title">ANALICE FIT V5.1</div>
+        <div class="brand-sub">Posterior • Curves • Auto-Next</div>
       </div>
     </div>
     <div class="top-actions">
@@ -396,14 +396,14 @@
       <strong style="font-size:15px; color:var(--rose);">Menu Analice Fit</strong>
       <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
     </div>
-    <div class="drawer-title">Fichas da Semana (Rotação Automática)</div>
-    <button class="drawer-btn" onclick="selectWorkoutFromDrawer('A')"><span>Treino A • Glúteos & Posterior</span><span>→</span></button>
+    <div class="drawer-title">Fichas da Semana (Foco Posterior)</div>
+    <button class="drawer-btn" onclick="selectWorkoutFromDrawer('A')"><span>Treino A • Posterior & Glúteos</span><span>→</span></button>
     <button class="drawer-btn" onclick="selectWorkoutFromDrawer('B')"><span>Treino B • Superiores & Cintura</span><span>→</span></button>
     <button class="drawer-btn" onclick="selectWorkoutFromDrawer('C')"><span>Treino C • Quadríceps & Glúteos</span><span>→</span></button>
-    <button class="drawer-btn" onclick="selectWorkoutFromDrawer('D')"><span>Treino D • Glúteo Isolado & Core</span><span>→</span></button>
+    <button class="drawer-btn" onclick="selectWorkoutFromDrawer('D')"><span>Treino D • Posterior Profundo & Core</span><span>→</span></button>
 
     <div class="drawer-title">Ferramentas</div>
-    <button class="drawer-btn" onclick="openPlateModal(60); toggleDrawer(false);"><span>🏋️ Calculadora de Anilhas</span><span>→</span></button>
+    <button class="drawer-btn" onclick="openPlateModal(50); toggleDrawer(false);"><span>🏋️ Calculadora de Anilhas</span><span>→</span></button>
     <button class="drawer-btn" onclick="switchTab('diet'); toggleDrawer(false);"><span>🥗 Dieta Secar & Anti-Inchaço</span><span>→</span></button>
     <button class="drawer-btn" onclick="switchTab('curves'); toggleDrawer(false);"><span>⏳ Simulador Ampulheta & Peso</span><span>→</span></button>
     <button class="drawer-btn" onclick="switchTab('vacuum'); toggleDrawer(false);"><span>🌬️ Vacuum (Cinta Natural)</span><span>→</span></button>
@@ -424,7 +424,7 @@
 
       <div class="wk-progress-wrap">
         <div class="wk-progress-top">
-          <span id="wkTitleLine" style="color:var(--text);">TREINO A • Glúteos & Posterior</span>
+          <span id="wkTitleLine" style="color:var(--text);">TREINO A • Posterior & Glúteos</span>
           <span><strong id="sessionSets" style="color:var(--rose);">0/0</strong> • <strong id="sessionVolume" style="color:var(--purple);">0 kg</strong></span>
         </div>
         <div class="macro-track">
@@ -698,7 +698,7 @@
         <div class="card-header">
           <div>
             <span class="badge badge-purple">Progressão de Cargas</span>
-            <h3 class="card-title" style="margin-top:4px;">Força nos Exercícios-Chave de Glúteo & Pernas</h3>
+            <h3 class="card-title" style="margin-top:4px;">Força em Posterior de Coxa & Pernas</h3>
           </div>
         </div>
         <div id="rmChartBox" style="display:flex; flex-direction:column; gap:10px; margin-top:8px;"></div>
@@ -760,7 +760,7 @@
       <div class="grid-2">
         <div class="field-box">
           <label>Carga Total (kg)</label>
-          <input type="number" id="plateTotalInput" value="60" step="2" oninput="renderPlateCalc()">
+          <input type="number" id="plateTotalInput" value="50" step="2" oninput="renderPlateCalc()">
         </div>
         <div class="field-box">
           <label>Peso da Barra (kg)</label>
@@ -816,27 +816,28 @@
   <script>
     const WORKOUT_ORDER = ["A", "B", "C", "D"];
 
+    // FICHA ATUALIZADA: PRIORIDADE EM POSTERIOR DE COXA (ISQUIOTIBIAIS) + GLÚTEO EM MANUTENÇÃO
     const WORKOUT_DB = {
       A: {
-        tag: "TREINO A", short: "Glúteo/Post", name: "Inferiores — Glúteos & Posterior", sub: "Volume de Glúteo Máximo, Coxa Posterior e Contorno Lateral",
+        tag: "TREINO A", short: "Posterior", name: "Inferiores — Prioridade Posterior & Glúteos", sub: "Foco total em Isquiotibiais (Energia Máxima) + Manutenção de Glúteos",
         cardio: "25 min Esteira Inclinada ou Escada Pós-Treino (Queima de Gordura)",
         exercises: [
-          { id:"a1", name:"1. Elevação Pélvica (Barra ou Máquina)", target:"Glúteo Máximo (Volume & Projeção)", sets:4, reps:"8-10", topRep:10, bar:true, rest:90, equip:"Banco + Barra/Máquina",
-            steps:["Apoie a linha inferior das escápulas no banco e pés firmes na largura dos ombros.","Suba o quadril contraindo forte o glúteo e segure 1 a 2 segundos no topo.","Olhe sempre para frente (queixo no peito) para não arquear a lombar."],
-            mistake:"Empurrar com a ponta dos pés ou hiperestender a coluna lombar.",
-            defaultSets:[{w:50,r:10,d:false},{w:60,r:10,d:false},{w:60,r:8,d:false},{w:65,r:8,d:false}] },
-          { id:"a2", name:"2. Stiff / Terra Romeno (Barra ou Halteres)", target:"Posterior de Coxa & Glúteos", sets:4, reps:"10-12", topRep:12, bar:true, rest:90, equip:"Barra ou Halteres",
-            steps:["Destrave levemente os joelhos e mantenha a coluna 100% alinhada.","Empurre o quadril lá para trás deslizando o peso colado na coxa/canela.","Suba contraindo glúteo e posterior até ficar ereta."],
-            mistake:"Dobrar a coluna para tentar encostar o peso no chão.",
+          { id:"a1_cf", name:"1. Cadeira Flexora (Prioridade Posterior)", target:"Isquiotibiais em Alongamento Máximo", sets:4, reps:"10-12", topRep:12, bar:false, rest:75, equip:"Cadeira Flexora Sentada",
+            steps:["Trave bem o apoio sobre as coxas para o quadril não levantar do banco.","Puxe o rolo para baixo até o limite máximo contraindo forte atrás da coxa e segure 1s.","Volte devagar em 2 a 3 segundos alongando completamente o posterior."],
+            mistake:"Soltar o peso rápido na subida ou deixar o apoio das coxas frouxo.",
+            defaultSets:[{w:35,r:12,d:false},{w:40,r:12,d:false},{w:40,r:10,d:false},{w:45,r:10,d:false}] },
+          { id:"a2", name:"2. Stiff / Terra Romeno (Foco Posterior)", target:"Posterior de Coxa & Cadeia Posterior", sets:4, reps:"10-12", topRep:12, bar:true, rest:90, equip:"Barra ou Halteres",
+            steps:["Mantenha os joelhos apenas destravados (sem dobrar muito na descida) e coluna alinhada.","Empurre o quadril para trás deslizando o peso colado na perna até sentir alongar forte atrás da coxa.","Suba mantendo tensão contínua no posterior sem jogar o quadril demais para frente no topo."],
+            mistake:"Dobrar demais os joelhos (vira agachamento e o glúteo rouba a carga).",
             defaultSets:[{w:40,r:12,d:false},{w:40,r:12,d:false},{w:45,r:10,d:false},{w:45,r:10,d:false}] },
-          { id:"a3", name:"3. Cadeira ou Mesa Flexora", target:"Isolamento de Posterior de Coxa", sets:3, reps:"12", topRep:12, bar:false, rest:60, equip:"Máquina Flexora",
-            steps:["Mantenha o quadril colado no apoio durante todo o movimento.","Flexione os joelhos até o limite e segure 1s antes de voltar devagar."],
-            mistake:"Soltar o peso rápido na volta perdendo a tensão muscular.",
-            defaultSets:[{w:35,r:12,d:false},{w:40,r:12,d:false},{w:40,r:12,d:false}] },
-          { id:"a4", name:"4. Cadeira Abdutora (Tronco Inclinado)", target:"Glúteo Médio (Curva do Quadril)", sets:4, reps:"15", topRep:15, bar:false, rest:60, equip:"Máquina Abdutora",
+          { id:"a3_ep", name:"3. Elevação Pélvica (Manutenção)", target:"Glúteo Máximo (Manutenção de Volume)", sets:3, reps:"8-10", topRep:10, bar:true, rest:90, equip:"Banco + Barra/Máquina",
+            steps:["Apoie a linha inferior das escápulas no banco e pés firmes na largura dos ombros.","Suba o quadril contraindo forte o glúteo e segure 1 segundo no topo.","Olhe sempre para frente (queixo no peito) para proteger a lombar."],
+            mistake:"Empurrar com a ponta dos pés ou hiperestender a coluna lombar.",
+            defaultSets:[{w:55,r:10,d:false},{w:60,r:10,d:false},{w:60,r:8,d:false}] },
+          { id:"a4", name:"4. Cadeira Abdutora (Tronco Inclinado)", target:"Glúteo Médio (Contorno Lateral)", sets:3, reps:"15", topRep:15, bar:false, rest:60, equip:"Máquina Abdutora",
             steps:["Incline levemente o tronco à frente segurando no apoio da máquina.","Abra as pernas com força, segure 1 segundo aberto e volte controlando."],
-            mistake:"Fazer repetições curtas e rápidas no embalo do elástico/cabo.",
-            defaultSets:[{w:55,r:15,d:false},{w:60,r:15,d:false},{w:60,r:15,d:false},{w:65,r:15,d:false}] },
+            mistake:"Fazer repetições curtas e rápidas no embalo.",
+            defaultSets:[{w:55,r:15,d:false},{w:60,r:15,d:false},{w:60,r:15,d:false}] },
           { id:"a5", name:"5. Panturrilha em Pé", target:"Definição de Panturrilha", sets:4, reps:"15-20", topRep:20, bar:false, rest:45, equip:"Degrau / Máquina",
             steps:["Alongue bem o calcanhar para baixo e suba tudo na ponta dos pés."],
             mistake:"Balançar o joelho sem usar a amplitude total do tornozelo.",
@@ -870,7 +871,7 @@
         ]
       },
       C: {
-        tag: "TREINO C", short: "Quad/Glút", name: "Inferiores — Quadríceps & Glúteos", sub: "Definição de Coxa Frontal e Base de Glúteos",
+        tag: "TREINO C", short: "Quad/Glút", name: "Inferiores — Quadríceps & Glúteos", sub: "Definição de Coxa Frontal e Base de Inferiores",
         cardio: "25 min Esteira Inclinada ou Elíptico Pós-Treino",
         exercises: [
           { id:"c1", name:"1. Agachamento Livre ou no Smith", target:"Quadríceps & Glúteos Completos", sets:4, reps:"8-10", topRep:10, bar:true, rest:90, equip:"Barra / Smith",
@@ -878,11 +879,11 @@
             mistake:"Deixar os joelhos fecharem para dentro na subida.",
             defaultSets:[{w:40,r:10,d:false},{w:46,r:10,d:false},{w:50,r:8,d:false},{w:50,r:8,d:false}] },
           { id:"c2", name:"2. Leg Press 45° (Pés Médios/Altos)", target:"Volume de Coxa & Glúteos", sets:4, reps:"10-12", topRep:12, bar:true, rest:90, equip:"Leg Press 45°",
-            steps:["Pés na largura dos ombros um pouco mais altos na plataforma para recrutar mais glúteos.","Desça bem sem tirar o quadril do encosto."],
+            steps:["Pés na largura dos ombros na plataforma mantendo boa amplitude.","Desça bem sem tirar o quadril do encosto."],
             mistake:"Trancar os joelhos com tranco no final da subida.",
             defaultSets:[{w:120,r:12,d:false},{w:140,r:12,d:false},{w:150,r:10,d:false},{w:150,r:10,d:false}] },
-          { id:"c3", name:"3. Afundo ou Passada com Halteres", target:"Glúteos & Definição de Pernas", sets:3, reps:"10/perna", topRep:10, bar:false, rest:60, equip:"Par de Halteres",
-            steps:["Dê um passo longo, incline levemente o tronco à frente e afunde o joelho de trás quase até o chão.","Suba fazendo força total no calcanhar da perna da frente."],
+          { id:"c3", name:"3. Afundo ou Passada com Halteres", target:"Pernas & Glúteos", sets:3, reps:"10/perna", topRep:10, bar:false, rest:60, equip:"Par de Halteres",
+            steps:["Dê um passo firme, incline levemente o tronco à frente e afunde o joelho de trás quase até o chão.","Suba fazendo força pelo calcanhar da perna da frente."],
             mistake:"Passo muito curto jogando o peso na ponta do pé.",
             defaultSets:[{w:10,r:10,d:false},{w:12,r:10,d:false},{w:12,r:10,d:false}] },
           { id:"c4", name:"4. Cadeira Extensora (Segurando 1s)", target:"Definição de Quadríceps", sets:3, reps:"12-15", topRep:15, bar:false, rest:60, equip:"Cadeira Extensora",
@@ -896,25 +897,25 @@
         ]
       },
       D: {
-        tag: "TREINO D", short: "Unil./Core", name: "Glúteos — Foco Unilateral & Core", sub: "Simetria, Empinamento de Glúteo e Abdômen Compacto",
+        tag: "TREINO D", short: "Post./Unil", name: "Posterior Profundo — Unilateral & Core", sub: "2º Estímulo de Posterior na Semana (Sem Excesso de Glúteo Isolado)",
         cardio: "25 a 30 min Escada ou Esteira Inclinada",
         exercises: [
-          { id:"d1", name:"1. Agachamento Búlgaro com Halteres", target:"Recrutamento Profundo de Glúteos", sets:3, reps:"10/perna", topRep:10, bar:false, rest:90, equip:"Banco + Halteres",
-            steps:["Apoie o peito do pé de trás no banco e incline o tronco ~30° à frente.","Desça alongando máximo o glúteo da perna da frente e suba pelo calcanhar."],
-            mistake:"Ficar com o tronco 100% reto em pé (joga tudo para o joelho).",
+          { id:"d1_mf", name:"1. Mesa Flexora (Descida 3s)", target:"Posterior de Coxa (Pico de Contração)", sets:4, reps:"10-12", topRep:12, bar:false, rest:75, equip:"Mesa Flexora Deitada",
+            steps:["Mantenha o quadril pressionado contra o banco durante toda a repetição.","Flexione os joelhos trazendo o rolo em direção ao glúteo e segure 1s no topo.","Desça controlando em 3 segundos para maximizar o recrutamento do posterior."],
+            mistake:"Levantar o quadril do banco na subida (rouba com a lombar).",
+            defaultSets:[{w:30,r:12,d:false},{w:35,r:12,d:false},{w:35,r:10,d:false},{w:40,r:10,d:false}] },
+          { id:"d2_su", name:"2. Stiff Unilateral com Halter", target:"Posterior de Coxa Unilateral & Simetria", sets:4, reps:"10/perna", topRep:10, bar:false, rest:60, equip:"Halter + Apoio",
+            steps:["Segure em um apoio fixo com a mão livre para focar 100% na força e não no equilíbrio.","Desça o halter rente à perna de trabalho com o joelho apenas destravado, alongando forte atrás da coxa.","Suba puxando pelo posterior sem girar o quadril para o lado."],
+            mistake:"Abrir o quadril para fora ou dobrar demais o joelho da perna de base.",
+            defaultSets:[{w:14,r:10,d:false},{w:14,r:10,d:false},{w:16,r:10,d:false},{w:16,r:10,d:false}] },
+          { id:"d3_bu", name:"3. Agachamento Búlgaro com Halteres", target:"Harmonia Coxa & Glúteos", sets:3, reps:"10/perna", topRep:10, bar:false, rest:90, equip:"Banco + Halteres",
+            steps:["Apoie o peito do pé de trás no banco e mantenha o tronco firme levemente inclinado.","Desça controlando a amplitude e suba empurrando pelo pé inteiro da frente."],
+            mistake:"Perder o alinhamento do joelho deixando ele fechar para dentro.",
             defaultSets:[{w:10,r:10,d:false},{w:12,r:10,d:false},{w:12,r:10,d:false}] },
-          { id:"d2", name:"2. Coice / Extensão de Quadril na Polia", target:"Glúteo Máximo & Empinamento", sets:3, reps:"12/perna", topRep:12, bar:false, rest:60, equip:"Polia Baixa + Caneleira",
-            steps:["Incline o tronco à frente segurando na torre e chute a perna para trás e levemente para fora (~30°).","Segure 1s no topo contraindo o glúteo sem mexer a lombar."],
-            mistake:"Chutar alto demais arqueando a coluna lombar.",
-            defaultSets:[{w:15,r:12,d:false},{w:18,r:12,d:false},{w:20,r:12,d:false}] },
-          { id:"d3", name:"3. Stiff Unilateral com Halter", target:"Posterior & Glúteo Unilateral", sets:3, reps:"10/perna", topRep:10, bar:false, rest:60, equip:"Halter + Apoio",
-            steps:["Segure em um apoio com uma mão para equilíbrio e desça o halter rente à perna de trabalho empurrando o quadril para trás."],
-            mistake:"Girar o quadril para o lado durante a descida.",
-            defaultSets:[{w:14,r:10,d:false},{w:16,r:10,d:false},{w:16,r:10,d:false}] },
-          { id:"d4", name:"4. Elevação Pélvica (Pausa 2s no Topo)", target:"Pico de Contração do Glúteo", sets:3, reps:"12", topRep:12, bar:true, rest:60, equip:"Máquina / Barra",
-            steps:["Suba explosivo e trave 2 segundos inteiros esmagando o glúteo no topo em todas as repetições."],
-            mistake:"Perder a pausa isométrica nas últimas repetições.",
-            defaultSets:[{w:50,r:12,d:false},{w:55,r:12,d:false},{w:55,r:12,d:false}] },
+          { id:"d4_fu", name:"4. Flexora Unilateral (Em Pé ou Máquina)", target:"Isolamento & Volume de Isquiotibiais", sets:3, reps:"12/perna", topRep:12, bar:false, rest:60, equip:"Flexora Vertical / Polia",
+            steps:["Apoie bem a coxa no encosto da máquina (ou segure na polia com caneleira) mantendo o quadril parado.","Flexione um joelho de cada vez levando o calcanhar ao máximo para trás e segure 1s.","Desça devagar sem deixar o joelho avançar para frente."],
+            mistake:"Dar impulso jogando a coxa para frente antes de dobrar o joelho.",
+            defaultSets:[{w:15,r:12,d:false},{w:20,r:12,d:false},{w:20,r:12,d:false}] },
           { id:"d5", name:"5. Abdominal Supra Curto + Vacuum", target:"Reto Abdominal & Cintura Fina", sets:3, reps:"15 + 30s", topRep:15, bar:false, rest:45, equip:"Colchonete",
             steps:["Solte todo o ar subindo as escápulas do chão e finalize com 30s de Vacuum."],
             mistake:"Puxar o pescoço com as mãos.",
@@ -950,8 +951,8 @@
       { id:"m5", label:"🌙 Jantar Leve" }
     ];
 
-    const STORAGE_KEY = "analice_fit_state_v5";
-    const LEGACY_KEY_V1 = "analice_fit_state_v1";
+    const STORAGE_KEY = "analice_fit_state_v5_1";
+    const LEGACY_KEYS = ["analice_fit_state_v5", "analice_fit_state_v1"];
 
     let state = {
       activeWorkout: "A",
@@ -992,7 +993,13 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY_V1);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
         if (raw) {
           const parsed = JSON.parse(raw);
           state = {
@@ -1002,6 +1009,10 @@
             measures: { ...state.measures, ...(parsed.measures || {}) },
             diet: { ...state.diet, ...(parsed.diet || {}), meals: { ...state.diet.meals, ...((parsed.diet && parsed.diet.meals) || {}) } }
           };
+          // Ajusta quantidade de séries caso tenha migrado da V5 (ex: Abdutora de 4 para 3)
+          if (state.sets && state.sets.a4 && state.sets.a4.length > 3) {
+            state.sets.a4 = state.sets.a4.slice(0, 3);
+          }
         }
       } catch (e) {}
 
@@ -1013,7 +1024,6 @@
         });
       });
 
-      // MEMÓRIA INTELIGENTE DE PRÓXIMO DIA (A -> B -> C -> D -> A)
       const todayISO = getTodayISO();
       if (state.lastCompleted && state.lastCompleted.workout && state.lastCompleted.dateISO !== todayISO) {
         const expectedNext = getNextWorkoutKey(state.lastCompleted.workout);
@@ -1136,7 +1146,7 @@
       return sets.length > 0 && sets.every(s => s.d);
     }
 
-    // RENDERIZAR TREINOS (PLAYER OU BOLINHAS)
+    // RENDERIZAR TREINOS
     let playerTipsOpen = false;
     function renderWorkoutView() {
       const wkKey = state.activeWorkout;
@@ -1574,7 +1584,6 @@
       renderWorkoutView();
     }
 
-    // FINALIZAR TREINO & MEMÓRIA AUTOMÁTICA PARA O DIA SEGUINTE
     function finishWorkoutSession() {
       const currentKey = state.activeWorkout;
       const wk = WORKOUT_DB[currentKey];
@@ -1632,7 +1641,7 @@
     }
 
     // MOTOR INLINE DO PLAYER (60 FPS)
-    let inlineAnimFrame = null, inlineAnimExId = "a1", inlineAnimSpeed = 1, inlineAnimTick = 0;
+    let inlineAnimFrame = null, inlineAnimExId = "a1_cf", inlineAnimSpeed = 1, inlineAnimTick = 0;
 
     function startInlinePlayerAnim(exId) {
       inlineAnimExId = exId;
@@ -1661,7 +1670,7 @@
 
       const pill = document.getElementById("playerPhasePill");
       if (pill) {
-        pill.textContent = isConcentric ? "Concêntrica (Contrair)" : "Excêntrica (Descer 2s)";
+        pill.textContent = isConcentric ? "Concêntrica (Contrair)" : "Excêntrica (Descer 3s)";
         pill.style.color = isConcentric ? "#f43f5e" : "#c084fc";
       }
 
@@ -1705,7 +1714,7 @@
 
     // CALCULADORA DE ANILHAS
     function openPlateModal(weight) {
-      document.getElementById("plateTotalInput").value = weight || 60;
+      document.getElementById("plateTotalInput").value = weight || 50;
       document.getElementById("plateModal").classList.add("open");
       renderPlateCalc();
     }
@@ -1786,7 +1795,7 @@
       document.getElementById("curvesDiagnosis").innerHTML = `
         <strong style="color:var(--rose);">Análise Corporal (${w} kg • IMC ${bmi}):</strong>
         Faltam <strong>${diffWeight > 0 ? diffWeight + ' kg' : '0 kg (Meta atingida!)'}</strong> para sua meta de peso (${gw} kg).
-        Para cravar a proporção clássica de 0.70 mantendo ${hi} cm de glúteo/quadril, a meta de cintura desinchada é de <strong>${targetWaist} cm</strong>.
+        Para cravar a proporção clássica de 0.70 mantendo ${hi} cm de quadril, a meta de cintura desinchada é de <strong>${targetWaist} cm</strong>.
       `;
 
       const cx = 110;
@@ -2095,8 +2104,8 @@
       document.getElementById("vacStartBtn").textContent = "▶ Iniciar Ciclo Guiado";
     }
 
-    // MODAL BIOMECÂNICA 60 FPS (MODO BOLINHAS)
-    let animFrame = null, animExId = "a1", animSpeed = 1, animPaused = false, animTick = 0;
+    // MODAL BIOMECÂNICA 60 FPS
+    let animFrame = null, animExId = "a1_cf", animSpeed = 1, animPaused = false, animTick = 0;
 
     function openAnimModal(wkKey, exId) {
       const ex = WORKOUT_DB[wkKey].exercises.find(e => e.id === exId);
@@ -2137,18 +2146,73 @@
       const t = (Math.sin(animTick) + 1) / 2;
       const isConcentric = Math.cos(animTick) > 0;
       const phaseEl = document.getElementById("animPhaseText");
-      phaseEl.textContent = isConcentric ? "Fase Concêntrica (Contrair)" : "Fase Excêntrica (Descer 2s)";
+      phaseEl.textContent = isConcentric ? "Fase Concêntrica (Contrair)" : "Fase Excêntrica (Descer 3s)";
       phaseEl.style.color = isConcentric ? "#f43f5e" : "#c084fc";
       document.getElementById("biomechSvg").innerHTML = drawAnaliceExerciseSVG(animExId, t);
       animFrame = requestAnimationFrame(loopBiomechanics);
     }
 
-    // MOTOR VETORIAL DOS 20 EXERCÍCIOS DA ANALICE
+    // MOTOR VETORIAL DOS 20 EXERCÍCIOS (COM CADEIRA FLEXORA, MESA FLEXORA E FLEXORA UNILATERAL SEPARADAS)
     function drawAnaliceExerciseSVG(id, t) {
       const floor = `<line x1="15" y1="180" x2="235" y2="180" stroke="#442647" stroke-width="4"/>`;
       switch (id) {
-        case "a1":
-        case "d4": {
+        // CADEIRA FLEXORA SENTADA (POSTERIOR ALONGADO)
+        case "a1_cf": {
+          const ang = (1 - t) * 1.15; // 1.15 rad = perna estendida à frente; 0 = puxada embaixo do banco
+          const kneeX = 142, kneeY = 118;
+          const footX = kneeX + Math.sin(ang) * 48;
+          const footY = kneeY + Math.cos(ang) * 48;
+          return `${floor}
+            <line x1="88" y1="66" x2="88" y2="122" stroke="#442647" stroke-width="7"/>
+            <line x1="88" y1="122" x2="142" y2="122" stroke="#442647" stroke-width="7"/>
+            <line x1="112" y1="122" x2="112" y2="180" stroke="#442647" stroke-width="6"/>
+            <!-- Trava sobre a coxa -->
+            <circle cx="132" cy="104" r="7" fill="#fbbf24"/>
+            <circle cx="98" cy="54" r="11" fill="#fdf2f8"/>
+            <line x1="98" y1="68" x2="98" y2="116" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
+            <line x1="98" y1="116" x2="${kneeX}" y2="${kneeY}" stroke="#f43f5e" stroke-width="11" stroke-linecap="round"/>
+            <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#fdf2f8" stroke-width="7" stroke-linecap="round"/>
+            <!-- Rolo atrás do tornozelo -->
+            <circle cx="${footX - 5}" cy="${footY + 3}" r="7" fill="#fbbf24"/>`;
+        }
+        // MESA FLEXORA DEITADA
+        case "d1_mf": {
+          const ang = 0.2 + t * 1.4;
+          const kneeX = 158, kneeY = 128;
+          const footX = kneeX + Math.cos(ang) * 44;
+          const footY = kneeY - Math.sin(ang) * 44;
+          return `${floor}
+            <rect x="52" y="128" width="110" height="9" rx="4" fill="#442647"/>
+            <line x1="72" y1="137" x2="72" y2="180" stroke="#442647" stroke-width="6"/>
+            <line x1="145" y1="137" x2="145" y2="180" stroke="#442647" stroke-width="6"/>
+            <circle cx="62" cy="116" r="10" fill="#fdf2f8"/>
+            <line x1="74" y1="122" x2="156" y2="124" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
+            <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="${footX}" cy="${footY}" r="7" fill="#fbbf24"/>`;
+        }
+        // FLEXORA UNILATERAL EM PÉ
+        case "d4_fu": {
+          const ang = t * 1.45; // 0 = pé baixo; 1.45 = calcanhar puxado atrás
+          const kneeX = 126, kneeY = 136;
+          const footX = kneeX - Math.sin(ang) * 44;
+          const footY = kneeY + Math.cos(ang) * 44;
+          return `${floor}
+            <!-- Apoio frontal da máquina -->
+            <rect x="164" y="64" width="10" height="116" fill="#442647"/>
+            <rect x="134" y="108" width="32" height="10" rx="4" fill="#442647"/>
+            <!-- Atleta em pé apoiada -->
+            <circle cx="136" cy="54" r="10" fill="#fdf2f8"/>
+            <line x1="134" y1="66" x2="126" y2="108" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
+            <line x1="134" y1="74" x2="164" y2="78" stroke="#fdf2f8" stroke-width="5" stroke-linecap="round"/>
+            <!-- Perna de apoio fixa -->
+            <line x1="126" y1="108" x2="132" y2="180" stroke="#442647" stroke-width="8" stroke-linecap="round"/>
+            <!-- Perna de trabalho (posterior em destaque) -->
+            <line x1="126" y1="108" x2="${kneeX}" y2="${kneeY}" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
+            <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#fdf2f8" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="${footX}" cy="${footY}" r="7" fill="#fbbf24"/>`;
+        }
+        // ELEVAÇÃO PÉLVICA
+        case "a3_ep": {
           const hipY = 148 - t * 38;
           return `${floor}
             <rect x="40" y="118" width="42" height="62" rx="6" fill="#442647"/>
@@ -2158,26 +2222,16 @@
             <line x1="128" y1="${hipY}" x2="176" y2="112" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
             <line x1="176" y1="112" x2="176" y2="180" stroke="#fdf2f8" stroke-width="7" stroke-linecap="round"/>`;
         }
+        // STIFF & STIFF UNILATERAL
         case "a2":
-        case "d3": {
+        case "d2_su": {
           const hipX = 88 + t * 18, shX = 148 - t * 32, shY = 98 - t * 34, barY = 142 - t * 32;
           return `${floor}
             <circle cx="${shX + 8}" cy="${shY - 10}" r="11" fill="#fdf2f8"/>
-            <line x1="${hipX}" y1="110" x2="${shX}" y2="${shY}" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
-            <line x1="${hipX}" y1="110" x2="108" y2="180" stroke="#c084fc" stroke-width="9" stroke-linecap="round"/>
+            <line x1="${hipX}" y1="110" x2="${shX}" y2="${shY}" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
+            <line x1="${hipX}" y1="110" x2="108" y2="180" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
             <line x1="${shX - 4}" y1="${shY + 4}" x2="116" y2="${barY}" stroke="#fdf2f8" stroke-width="5"/>
             <circle cx="116" cy="${barY}" r="11" fill="#fbbf24"/>`;
-        }
-        case "a3": {
-          const ang = 0.25 + t * 1.35, kneeX = 158, kneeY = 128, footX = kneeX + Math.cos(ang) * 44, footY = kneeY - Math.sin(ang) * 44;
-          return `${floor}
-            <rect x="52" y="128" width="110" height="9" rx="4" fill="#442647"/>
-            <line x1="72" y1="137" x2="72" y2="180" stroke="#442647" stroke-width="6"/>
-            <line x1="145" y1="137" x2="145" y2="180" stroke="#442647" stroke-width="6"/>
-            <circle cx="62" cy="116" r="10" fill="#fdf2f8"/>
-            <line x1="74" y1="122" x2="156" y2="124" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
-            <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="${footX}" cy="${footY}" r="7" fill="#fbbf24"/>`;
         }
         case "a4": {
           const spread = 12 + t * 38;
@@ -2306,7 +2360,8 @@
             <line x1="144" y1="${kneeY}" x2="144" y2="${166 - lift}" stroke="#fdf2f8" stroke-width="8" stroke-linecap="round"/>
             <rect x="132" y="${kneeY - 12}" width="24" height="10" rx="3" fill="#fbbf24"/>`;
         }
-        case "d1": {
+        // AGACHAMENTO BÚLGARO
+        case "d3_bu": {
           const drop = (1 - t) * 28, hipY = 98 + drop;
           return `${floor}
             <rect x="42" y="132" width="36" height="48" rx="4" fill="#442647"/>
@@ -2317,18 +2372,6 @@
             <line x1="118" y1="${hipY}" x2="92" y2="${142 + drop * 0.7}" stroke="#442647" stroke-width="8" stroke-linecap="round"/>
             <line x1="92" y1="${142 + drop * 0.7}" x2="60" y2="132" stroke="#442647" stroke-width="7" stroke-linecap="round"/>
             <rect x="122" y="${110 + drop}" width="20" height="9" rx="2" fill="#fbbf24"/>`;
-        }
-        case "d2": {
-          const kickX = 112 - t * 48, kickY = 172 - t * 44;
-          return `${floor}
-            <rect x="178" y="35" width="10" height="145" fill="#442647"/>
-            <line x1="178" y1="172" x2="${kickX}" y2="${kickY}" stroke="#fbbf24" stroke-width="2"/>
-            <circle cx="148" cy="70" r="10" fill="#fdf2f8"/>
-            <line x1="144" y1="82" x2="115" y2="112" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
-            <line x1="144" y1="82" x2="178" y2="92" stroke="#fdf2f8" stroke-width="5" stroke-linecap="round"/>
-            <line x1="115" y1="112" x2="118" y2="180" stroke="#442647" stroke-width="8" stroke-linecap="round"/>
-            <line x1="115" y1="112" x2="${kickX}" y2="${kickY}" stroke="#c084fc" stroke-width="9" stroke-linecap="round"/>
-            <circle cx="${kickX}" cy="${kickY}" r="6" fill="#fbbf24"/>`;
         }
         default: {
           const vacIn = t * 9;
@@ -2346,8 +2389,15 @@
     function renderAIAnalytics() {
       const m = state.measures;
       const whr = (m.waist / m.hips).toFixed(3);
-      const getMaxRM = (exId) => Math.max(...state.sets[exId].map(s => Math.round((parseFloat(s.w)||0)*(1+(parseInt(s.r)||0)/30))));
-      const hipThrustRM = getMaxRM("a1"), squatRM = getMaxRM("c1"), rdlRM = getMaxRM("a2"), legRM = getMaxRM("c2");
+      const getMaxRM = (exId) => {
+        const list = state.sets[exId];
+        if (!list || !list.length) return 0;
+        return Math.max(...list.map(s => Math.round((parseFloat(s.w)||0)*(1+(parseInt(s.r)||0)/30))));
+      };
+      const cadeiraRM = getMaxRM("a1_cf");
+      const mesaRM = getMaxRM("d1_mf");
+      const stiffRM = getMaxRM("a2");
+      const squatRM = getMaxRM("c1");
       const targets = calcDietTargets(), consumed = calcConsumedTotals();
       const bloatDone = (state.diet.bloatChecks || []).filter(Boolean).length;
       const lastInfo = state.lastCompleted && state.lastCompleted.workout
@@ -2357,11 +2407,11 @@
       document.getElementById("aiReportBox").innerHTML = `
         <div style="padding:10px; background:var(--card-2); border-radius:10px; border-left:3px solid var(--rose);">
           <strong>1. Proporção Ampulheta (${whr}) & Peso (${m.weight} kg):</strong>
-          Meta de peso: <strong>${m.goalWeight} kg</strong>. Mantendo o déficit calórico e o Vacuum diário, a cintura reduzirá enquanto os glúteos ganham projeção.
+          Meta de peso: <strong>${m.goalWeight} kg</strong>. Foco atual: desenvolver posterior de coxa (2x/sem) enquanto reduz a cintura com déficit limpo e Vacuum.
         </div>
         <div style="padding:10px; background:var(--card-2); border-radius:10px; border-left:3px solid var(--purple);">
-          <strong>2. Rotação Inteligente & Força:</strong>
-          ${lastInfo} • Elevação Pélvica: <strong>${hipThrustRM} kg</strong> • Agachamento: <strong>${squatRM} kg</strong>.
+          <strong>2. Rotação Inteligente & Força de Posterior:</strong>
+          ${lastInfo} • Cadeira Flexora: <strong>${cadeiraRM} kg</strong> • Mesa Flexora: <strong>${mesaRM} kg</strong> • Stiff: <strong>${stiffRM} kg</strong>.
         </div>
         <div style="padding:10px; background:var(--card-2); border-radius:10px; border-left:3px solid var(--emerald);">
           <strong>3. Nutrição & Anti-Inchaço Hoje:</strong>
@@ -2370,10 +2420,10 @@
       `;
 
       const chartItems = [
-        { name: "Elevação Pélvica (Glúteo)", rm: hipThrustRM, max: 120 },
-        { name: "Agachamento Livre/Smith", rm: squatRM, max: 90 },
-        { name: "Stiff / Terra Romeno", rm: rdlRM, max: 80 },
-        { name: "Leg Press 45°", rm: legRM, max: 220 }
+        { name: "Cadeira Flexora (Posterior)", rm: cadeiraRM, max: 80 },
+        { name: "Mesa Flexora (Posterior)", rm: mesaRM, max: 70 },
+        { name: "Stiff / Terra Romeno", rm: stiffRM, max: 80 },
+        { name: "Agachamento Livre/Smith", rm: squatRM, max: 90 }
       ];
 
       document.getElementById("rmChartBox").innerHTML = chartItems.map(item => {
@@ -2403,7 +2453,7 @@
     }
     function exportBackup() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
-      const a = document.createElement("a"); a.href = dataStr; a.download = "analice_fit_v5_backup.json"; a.click();
+      const a = document.createElement("a"); a.href = dataStr; a.download = "analice_fit_v5_1_backup.json"; a.click();
     }
 
     // PWA INSTALL & SERVICE WORKER
