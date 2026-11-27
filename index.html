@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#130912">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Analice Fit V5.1 | Posterior & Curves</title>
+  <title>Analice Fit V5.2 | Posterior & Curves</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
@@ -378,7 +378,7 @@
       <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
       <div class="brand-logo">A</div>
       <div>
-        <div class="brand-title">ANALICE FIT V5.1</div>
+        <div class="brand-title">ANALICE FIT V5.2</div>
         <div class="brand-sub">Posterior • Curves • Auto-Next</div>
       </div>
     </div>
@@ -1009,7 +1009,6 @@
             measures: { ...state.measures, ...(parsed.measures || {}) },
             diet: { ...state.diet, ...(parsed.diet || {}), meals: { ...state.diet.meals, ...((parsed.diet && parsed.diet.meals) || {}) } }
           };
-          // Ajusta quantidade de séries caso tenha migrado da V5 (ex: Abdutora de 4 para 3)
           if (state.sets && state.sets.a4 && state.sets.a4.length > 3) {
             state.sets.a4 = state.sets.a4.slice(0, 3);
           }
@@ -1146,6 +1145,13 @@
       return sets.length > 0 && sets.every(s => s.d);
     }
 
+    // Busca circular: prioriza pendentes à frente e, se estiver no fim, volta para o início
+    function findNextPendingExIdx(exList, currentIdx) {
+      const after = exList.findIndex((e, i) => i > currentIdx && !isExerciseAllDone(e.id));
+      if (after !== -1) return after;
+      return exList.findIndex((e, i) => i !== currentIdx && !isExerciseAllDone(e.id));
+    }
+
     // RENDERIZAR TREINOS
     let playerTipsOpen = false;
     function renderWorkoutView() {
@@ -1232,8 +1238,10 @@
       if (allWorkoutDone) {
         actionBtnHtml = `<button class="btn-giant" onclick="finishWorkoutSession()">🏆 TREINO COMPLETO! SALVAR & IR P/ ${getNextWorkoutKey(wkKey)}</button>`;
       } else if (allExDone) {
-        const nextExIdx = (state.activeExIdx + 1) % exList.length;
-        actionBtnHtml = `<button class="btn-giant" style="background:linear-gradient(135deg, #c084fc, #9333ea); color:#fff;" onclick="jumpToExercise(${nextExIdx})">➡️ EXERCÍCIO CONCLUÍDO! IR PARA O PRÓXIMO</button>`;
+        const nextExIdx = findNextPendingExIdx(exList, state.activeExIdx);
+        const targetIdx = nextExIdx !== -1 ? nextExIdx : (state.activeExIdx + 1) % exList.length;
+        const isWrapBack = targetIdx < state.activeExIdx;
+        actionBtnHtml = `<button class="btn-giant" style="background:linear-gradient(135deg, #c084fc, #9333ea); color:#fff;" onclick="jumpToExercise(${targetIdx})">${isWrapBack ? '↩️ VOLTAR P/ PENDENTE: ' + exList[targetIdx].name : '➡️ EXERCÍCIO CONCLUÍDO! IR PARA O PRÓXIMO'}</button>`;
       } else {
         const nextUndone = getFirstUndoneSetIdx(ex.id);
         const targetIdx = !curSet.d ? state.selectedSetIdx : nextUndone;
@@ -1488,7 +1496,7 @@
         state.selectedSetIdx = nextUndone;
       } else {
         const exList = WORKOUT_DB[state.activeWorkout].exercises;
-        const nextEx = exList.findIndex((e, i) => i > state.activeExIdx && !isExerciseAllDone(e.id));
+        const nextEx = findNextPendingExIdx(exList, state.activeExIdx);
         if (nextEx !== -1) {
           saveState();
           renderWorkoutView();
@@ -1526,7 +1534,7 @@
           state.selectedSetIdx = nextUndone;
         } else {
           const exList = WORKOUT_DB[state.activeWorkout].exercises;
-          const nextEx = exList.findIndex((e, i) => i > exIdx && !isExerciseAllDone(e.id));
+          const nextEx = findNextPendingExIdx(exList, exIdx);
           if (nextEx !== -1) {
             saveState();
             renderWorkoutView();
@@ -1601,6 +1609,26 @@
       if (setsDone === 0) {
         alert("Conclua pelo menos uma série antes de salvar o treino!");
         return;
+      }
+
+      const pendingExercises = wk.exercises.filter(ex => !isExerciseAllDone(ex.id));
+      if (pendingExercises.length > 0) {
+        const pendingNames = pendingExercises.map(e => `• ${e.name}`).join("\n");
+        const forceFinish = confirm(
+          `⚠️ Ainda há ${pendingExercises.length} exercício(s) pendente(s):\n${pendingNames}\n\n` +
+          `• CANCELAR: voltar agora para o exercício pendente\n` +
+          `• OK: encerrar incompleto e avançar para o próximo treino`
+        );
+
+        if (!forceFinish) {
+          const firstPendingIdx = wk.exercises.findIndex(e => !isExerciseAllDone(e.id));
+          state.activeExIdx = firstPendingIdx;
+          state.selectedSetIdx = getFirstUndoneSetIdx(wk.exercises[firstPendingIdx].id);
+          saveState();
+          renderWorkoutView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
       }
 
       const nowBR = new Date().toLocaleDateString("pt-BR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
@@ -2152,13 +2180,12 @@
       animFrame = requestAnimationFrame(loopBiomechanics);
     }
 
-    // MOTOR VETORIAL DOS 20 EXERCÍCIOS (COM CADEIRA FLEXORA, MESA FLEXORA E FLEXORA UNILATERAL SEPARADAS)
+    // MOTOR VETORIAL DOS 20 EXERCÍCIOS
     function drawAnaliceExerciseSVG(id, t) {
       const floor = `<line x1="15" y1="180" x2="235" y2="180" stroke="#442647" stroke-width="4"/>`;
       switch (id) {
-        // CADEIRA FLEXORA SENTADA (POSTERIOR ALONGADO)
         case "a1_cf": {
-          const ang = (1 - t) * 1.15; // 1.15 rad = perna estendida à frente; 0 = puxada embaixo do banco
+          const ang = (1 - t) * 1.15;
           const kneeX = 142, kneeY = 118;
           const footX = kneeX + Math.sin(ang) * 48;
           const footY = kneeY + Math.cos(ang) * 48;
@@ -2166,16 +2193,13 @@
             <line x1="88" y1="66" x2="88" y2="122" stroke="#442647" stroke-width="7"/>
             <line x1="88" y1="122" x2="142" y2="122" stroke="#442647" stroke-width="7"/>
             <line x1="112" y1="122" x2="112" y2="180" stroke="#442647" stroke-width="6"/>
-            <!-- Trava sobre a coxa -->
             <circle cx="132" cy="104" r="7" fill="#fbbf24"/>
             <circle cx="98" cy="54" r="11" fill="#fdf2f8"/>
             <line x1="98" y1="68" x2="98" y2="116" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
             <line x1="98" y1="116" x2="${kneeX}" y2="${kneeY}" stroke="#f43f5e" stroke-width="11" stroke-linecap="round"/>
             <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#fdf2f8" stroke-width="7" stroke-linecap="round"/>
-            <!-- Rolo atrás do tornozelo -->
             <circle cx="${footX - 5}" cy="${footY + 3}" r="7" fill="#fbbf24"/>`;
         }
-        // MESA FLEXORA DEITADA
         case "d1_mf": {
           const ang = 0.2 + t * 1.4;
           const kneeX = 158, kneeY = 128;
@@ -2190,28 +2214,22 @@
             <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
             <circle cx="${footX}" cy="${footY}" r="7" fill="#fbbf24"/>`;
         }
-        // FLEXORA UNILATERAL EM PÉ
         case "d4_fu": {
-          const ang = t * 1.45; // 0 = pé baixo; 1.45 = calcanhar puxado atrás
+          const ang = t * 1.45;
           const kneeX = 126, kneeY = 136;
           const footX = kneeX - Math.sin(ang) * 44;
           const footY = kneeY + Math.cos(ang) * 44;
           return `${floor}
-            <!-- Apoio frontal da máquina -->
             <rect x="164" y="64" width="10" height="116" fill="#442647"/>
             <rect x="134" y="108" width="32" height="10" rx="4" fill="#442647"/>
-            <!-- Atleta em pé apoiada -->
             <circle cx="136" cy="54" r="10" fill="#fdf2f8"/>
             <line x1="134" y1="66" x2="126" y2="108" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
             <line x1="134" y1="74" x2="164" y2="78" stroke="#fdf2f8" stroke-width="5" stroke-linecap="round"/>
-            <!-- Perna de apoio fixa -->
             <line x1="126" y1="108" x2="132" y2="180" stroke="#442647" stroke-width="8" stroke-linecap="round"/>
-            <!-- Perna de trabalho (posterior em destaque) -->
             <line x1="126" y1="108" x2="${kneeX}" y2="${kneeY}" stroke="#f43f5e" stroke-width="10" stroke-linecap="round"/>
             <line x1="${kneeX}" y1="${kneeY}" x2="${footX}" y2="${footY}" stroke="#fdf2f8" stroke-width="7" stroke-linecap="round"/>
             <circle cx="${footX}" cy="${footY}" r="7" fill="#fbbf24"/>`;
         }
-        // ELEVAÇÃO PÉLVICA
         case "a3_ep": {
           const hipY = 148 - t * 38;
           return `${floor}
@@ -2222,7 +2240,6 @@
             <line x1="128" y1="${hipY}" x2="176" y2="112" stroke="#c084fc" stroke-width="10" stroke-linecap="round"/>
             <line x1="176" y1="112" x2="176" y2="180" stroke="#fdf2f8" stroke-width="7" stroke-linecap="round"/>`;
         }
-        // STIFF & STIFF UNILATERAL
         case "a2":
         case "d2_su": {
           const hipX = 88 + t * 18, shX = 148 - t * 32, shY = 98 - t * 34, barY = 142 - t * 32;
@@ -2360,7 +2377,6 @@
             <line x1="144" y1="${kneeY}" x2="144" y2="${166 - lift}" stroke="#fdf2f8" stroke-width="8" stroke-linecap="round"/>
             <rect x="132" y="${kneeY - 12}" width="24" height="10" rx="3" fill="#fbbf24"/>`;
         }
-        // AGACHAMENTO BÚLGARO
         case "d3_bu": {
           const drop = (1 - t) * 28, hipY = 98 + drop;
           return `${floor}
@@ -2453,7 +2469,7 @@
     }
     function exportBackup() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
-      const a = document.createElement("a"); a.href = dataStr; a.download = "analice_fit_v5_1_backup.json"; a.click();
+      const a = document.createElement("a"); a.href = dataStr; a.download = "analice_fit_v5_2_backup.json"; a.click();
     }
 
     // PWA INSTALL & SERVICE WORKER
